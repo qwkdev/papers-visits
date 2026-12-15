@@ -461,10 +461,10 @@
 		}
 		
 		async function init() {
-			const counters = await (await fetch('https://qtrack.pythonanywhere.com/counters')).json();
-			const visitCounters = Object.fromEntries(
-				Object.entries(counters).map(([k, v]) => [k, v.v])
-			);
+			const visitCounters = await (await fetch('https://qtrack.pythonanywhere.com/counters')).json();
+			// const visitCounters = Object.fromEntries(
+			// 	Object.entries(counters).map(([k, v]) => [k, v.v])
+			// );
 			const total = countVisits(visitCounters, 'p');
 			document.getElementById('total-visits').innerText = formatNumber(total);
 
