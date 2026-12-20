@@ -249,7 +249,7 @@
 
 	<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 	<script>
-		const subnames = { "tmua": "TMUA", "engaa": "ENGAA (ESAT)", "nsaa": "NSAA (ESAT)", "bmat": "BMAT (TARA)", "tsa": "TSA (TARA)", "mechanics": "Mechanics", "economics": "Economics", "admin": "Admin", "accounting": "Accounting", "esol": "ESOL", "politics": "Politics", "dance": "Dance", "apps": "Apps", "art": "Art", "bio": "Biology", "business": "Business", "canto": "Canto", "chem": "Chemistry", "computing": "Computing", "dm": "D&M", "drama": "Drama", "engineering": "Engineering", "english": "English", "french": "French", "geo": "Geography", "graphics": "Graphics", "history": "History", "humanbio": "Human Bio", "maths": "Maths", "mody": "Mody", "music": "Music", "musictech": "Music Tech", "philosophy": "Philosophy", "photography": "Photography", "pe": "PE", "physics": "Physics", "rmps": "RMPS", "spanish": "Spanish" };
+		const subnames = { "tmua": "TMUA", "engaa": "ENGAA (ESAT)", "nsaa": "NSAA (ESAT)", "bmat": "BMAT (TARA)", "tsa": "TSA (TARA)", "german": "German", "italian": "Italian", "latin": "Latin", "foodtech": "Food Tech", "media": "Media", "psychology": "Psychology", "sociology": "Sociology", "childcare": "Childcare", "classics": "Classics", "statistics": "Statistics", "mechanics": "Mechanics", "economics": "Economics", "admin": "Admin", "accounting": "Accounting", "esol": "ESOL", "politics": "Politics", "dance": "Dance", "apps": "Apps", "art": "Art", "bio": "Biology", "business": "Business", "canto": "Canto", "chem": "Chemistry", "computing": "Computing", "dm": "D&M", "drama": "Drama", "engineering": "Engineering", "english": "English", "french": "French", "geo": "Geography", "graphics": "Graphics", "history": "History", "humanbio": "Human Bio", "maths": "Maths", "mody": "Mody", "music": "Music", "musictech": "Music Tech", "philosophy": "Philosophy", "photography": "Photography", "pe": "PE", "physics": "Physics", "rmps": "RMPS", "spanish": "Spanish" };
 		
 		function strip(str, remove, right=false) {
 			if (right) return str.endsWith(remove) ? str.slice(0, -remove.length) : str;
@@ -461,10 +461,10 @@
 		}
 		
 		async function init() {
-			const visitCounters = await (await fetch('https://qtrack.pythonanywhere.com/counters')).json();
-			// const visitCounters = Object.fromEntries(
-			// 	Object.entries(counters).map(([k, v]) => [k, v.v])
-			// );
+			const counters = await (await fetch('https://qtrack.pythonanywhere.com/counters')).json();
+			const visitCounters = Object.fromEntries(
+				Object.entries(counters).map(([k, v]) => [k, v.v])
+			);
 			const total = countVisits(visitCounters, 'p');
 			document.getElementById('total-visits').innerText = formatNumber(total);
 
